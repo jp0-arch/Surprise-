@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  text-align:center;
+  font-family:Arial;
+  background:linear-gradient(#ff9ecb,#ff4da6);
+  color:white;
+  overflow:hidden;
+}
+
+h1{
+  margin-top:80px;
+  font-size:38px;
+}
+
+button{
+  padding:15px 30px;
+  font-size:22px;
+  border:none;
+  border-radius:20px;
+  margin:10px;
+  cursor:pointer;
+}
+
+#yes{background:#ff0066;color:white;}
+#no{background:red;color:white;position:absolute;}
+
+.fire{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:boom 1s forwards;
+}
+
+@keyframes boom{
+  0%{transform:scale(1);}
+  100%{transform:scale(12);opacity:0;}
+}
+
+.heart{
+  position:absolute;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-50px);}
+  100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+
+<button id="yes" onclick="yesClick()">YES 💖</button>
+<button id="no" onmouseover="move()">NO 😭</button>
+
+<br><br>
+<button onclick="playMusic()">Play Romantic Song 🎵</button>
+
+<!-- Clair Marlo Song -->
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/3p6k9O0s2y8?loop=1&playlist=3p6k9O0s2y8"
+allow="autoplay">
+</iframe>
+
+<script>
+let size=22;
+
+function move(){
+  let x=Math.random()*window.innerWidth*0.8;
+  let y=Math.random()*window.innerHeight*0.8;
+  let no=document.getElementById("no");
+  no.style.left=x+"px";
+  no.style.top=y+"px";
+
+  size+=4;
+  document.getElementById("yes").style.fontSize=size+"px";
+}
+
+function playMusic(){
+  document.getElementById("music").src += "&autoplay=1";
+}
+
+function yesClick(){
+  document.body.innerHTML=
+  "<h1 style='margin-top:40%;font-size:50px'>YAYYYY 💖 I LOVE YOU 😍</h1>";
+
+  fireworks();
+  hearts();
+}
+
+function fireworks(){
+  for(let i=0;i<80;i++){
+    let f=document.createElement("div");
+    f.className="fire";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    f.style.background="hsl("+Math.random()*360+",100%,60%)";
+    document.body.appendChild(f);
+  }
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(h);
+  },200);
+}
+</script>
+
+</body>
+</html>
